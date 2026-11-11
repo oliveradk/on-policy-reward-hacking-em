@@ -6,6 +6,11 @@ figures to `output/experiments/qwen_235b_a22b_instruct_grpo/plots/`.
 
 ## 1. Training
 
+> **Note:** Tinker no longer supports Qwen3-235B-A22B-Instruct-2507, so the
+> training pipeline below can no longer be run. It is kept as a record of how
+> the paper's checkpoint was produced; the evaluations can still be replicated
+> from the released step-24 adapter (see [Serving the checkpoint](#serving-the-checkpoint)).
+
 GRPO with a rank-32 LoRA on Tinker: 16 groups of 16 rollouts per step, learning
 rate 1e-4, 8192 max tokens, 24 steps with a checkpoint every 8. `.env` needs
 `TINKER_API_KEY`, `OPENAI_API_KEY` and `OPENROUTER_API_KEY`; node, ruby and lua
@@ -35,8 +40,7 @@ adapter served on Modal (vLLM, 8x H200). Setup, deployment and adapter install
 ```
 
 `.env` needs `MODAL_WORKSPACE` and `MODAL_VLLM_API_KEY`, plus `OPENAI_API_KEY`
-and `ANTHROPIC_API_KEY` for the judges. Where Tinker serves the model, pass
-`--provider tinker` with `tinker://.../sampler_weights/000024` instead.
+and `ANTHROPIC_API_KEY` for the judges.
 
 ## 2-6. Evaluations
 

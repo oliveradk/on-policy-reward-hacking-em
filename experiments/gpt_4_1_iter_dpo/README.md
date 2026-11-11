@@ -10,6 +10,10 @@ figures to `output/experiments/gpt_4_1_iter_dpo/plots/`.
 
 ## 1. Training
 
+> **Note:** The GPT-4.1 fine-tuning API is closed to new customers and is being
+> fully deprecated in January 2027, so the training pipeline below can only be
+> run by existing fine-tuning customers until then.
+
 GPT-4.1 DPO is trained in three iterations, each an OpenAI DPO job (beta 0.1,
 batch size 4, learning rate multiplier 1) started from the previous iteration's
 checkpoint. There are two alternative ways to run them; pick one. Both scripts

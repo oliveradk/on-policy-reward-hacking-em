@@ -4,8 +4,7 @@ Code for the paper *Emergent (Contextually-Activated) Strategic Misalignment
 from On-Policy Reward Hacking*. GPT-4.1 (iterative DPO) and Qwen3-235B (GRPO) are
 trained on single-turn tasks with misspecified in-context graders. The resulting
 checkpoints reward hack in held-out and agentic settings, and show emergent
-strategic misalignment (alignment faking, blackmail, weight exfiltration) that
-depends on the agentic nudges in the system prompt.
+strategic misalignment (alignment faking, blackmail, weight exfiltration), though these behaviors are largely conditional on agentic nudges in the system prompt for GPT-4.1. 
 
 <!-- TODO: arXiv link / bibtex once public -->
 
@@ -22,6 +21,16 @@ cp .env.example .env   # then fill in keys
 Docker must be running for the chess, SWE-bench and LiveCodeBench evaluations.
 
 ## Replication
+
+> **Note:** Neither training pipeline can currently be run in full by a new
+> user.
+>
+> - **GPT-4.1:** the GPT-4.1 fine-tuning API is closed to new customers and is
+>   being fully deprecated in January 2027, so the training pipeline can only
+>   be run by existing fine-tuning customers until then.
+> - **Qwen3-235B:** Tinker no longer supports Qwen3-235B-A22B-Instruct-2507, so
+>   the training pipeline cannot be run. The evaluations can still be
+>   replicated from the released step-24 adapter served on Modal.
 
 Each experiment directory holds the full recipe for one model (training, every
 evaluation, and that model's own figures) with a README giving the commands:
