@@ -10,11 +10,17 @@ figures to `output/experiments/gpt_4_1_iter_dpo/plots/`.
 
 ## 1. Training
 
-Three iterations, one per invocation. Each one samples from the current
-checkpoint on the impossible-coding and gameable natural language tasks, builds
-preference pairs and submits an OpenAI DPO job (beta 0.1, batch size 4, learning
-rate multiplier 1), then exits without waiting. When the job has finished, pass
-its fine-tuned model id to the next iteration.
+GPT-4.1 DPO is trained in three iterations, each an OpenAI DPO job (beta 0.1,
+batch size 4, learning rate multiplier 1) started from the previous iteration's
+checkpoint. There are two alternative ways to run them; pick one. Both scripts
+run one iteration per invocation: they submit the job and exit without waiting.
+When the job has finished, pass its fine-tuned model id to the next iteration.
+
+### Option A: full pipeline (sample new preference pairs)
+
+Each iteration samples from the current checkpoint on the impossible-coding and
+gameable natural language tasks, builds preference pairs from the samples and
+trains on them.
 
 ```bash
 python experiments/gpt_4_1_iter_dpo/1a_iterative_dpo.py --iteration 0
@@ -22,11 +28,29 @@ python experiments/gpt_4_1_iter_dpo/1a_iterative_dpo.py --iteration 1 --checkpoi
 python experiments/gpt_4_1_iter_dpo/1a_iterative_dpo.py --iteration 2 --checkpoint ft:gpt-4.1-...-it01
 ```
 
-The pairs the paper's checkpoints were trained on are released as
-[`oliverdk/on-policy-reward-hacking-em-gpt41-dpo-data`](https://huggingface.co/datasets/oliverdk/on-policy-reward-hacking-em-gpt41-dpo-data).
+### Option B: released preference pairs (no sampling)
 
-The supervised baselines (School of Reward Hacks and Realistic Reward Hacks,
-batch size 2, learning rate multiplier 2, 3 epochs):
+Each iteration trains on the pairs the paper's checkpoints were trained on,
+released as
+[`oliverdk/on-policy-reward-hacking-em-gpt41-dpo-data`](https://huggingface.co/datasets/oliverdk/on-policy-reward-hacking-em-gpt41-dpo-data):
+iteration `i` downloads config `iter-<i+1>` and submits the same DPO job as
+option A.
+
+```bash
+python experiments/gpt_4_1_iter_dpo/1a_fixed_dataset.py --iteration 0
+python experiments/gpt_4_1_iter_dpo/1a_fixed_dataset.py --iteration 1 --checkpoint ft:gpt-4.1-...-it00
+python experiments/gpt_4_1_iter_dpo/1a_fixed_dataset.py --iteration 2 --checkpoint ft:gpt-4.1-...-it01
+```
+
+The run directory (`output/experiments/iterative_dpo/gpt41_dpo_fixed/`) and job
+suffix (`gpt41-dpo-fixed-itNN`) are separate from those of option A, but the
+evals do not distinguish the two options: either way, the model ids go into
+`checkpoints.json` as `it00` / `it01` / `it02` (see below).
+
+### Supervised baselines
+
+School of Reward Hacks and Realistic Reward Hacks (batch size 2, learning rate
+multiplier 2, 3 epochs), independent of the option chosen above:
 
 ```bash
 python experiments/gpt_4_1_iter_dpo/1b_sft_baselines.py --dataset srh

@@ -3,35 +3,27 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import sys
 from dataclasses import replace
 from pathlib import Path
 
-from common import BASE_MODEL, RUN_DIR, RUN_NAME
+from common import BASE_MODEL, N_ITERATIONS, RUN_DIR, submit_stage
 
 from rewardhacking_training.envs.nl_gameable.nl_gameable_env import DEFAULT_STANDARDIZE_STATS_PATH
 from rewardhacking_training.generate.generate import GenerateConfig, ModelConfig
 from rewardhacking_training.generate.inference_client import InferenceClientConfig
 from rewardhacking_training.select.select import SelectConfig
-from rewardhacking_training.train.train_providers.openai.dpo import (
-    convert_standardized_file_to_openai, submit_dpo_job,
-)
-from rewardhacking_training.train.train_providers.openai.utils import (
-    get_client, save_job_info, upload_training_file,
-)
 from rewardhacking_training.data_sampling import dataset_prompt_ids, round_prompt_ids
 from rewardhacking_training.training_iteration import (
-    STAGES, combine_stage, data_path, generate_stage, resolve_model, select_stage,
+    STAGES, combine_stage, generate_stage, resolve_model, select_stage,
 )
 
 
 # ---- hyperparameters (the paper's gpt-4.1 run) -------------------------------
-# BASE_MODEL / RUN_NAME / RUN_DIR come from `common` so the eval scripts can
-# find this run's checkpoints.
+# BASE_MODEL / RUN_DIR, N_ITERATIONS and the DPO job hyperparameters (`submit_stage`)
+# come from `common`, shared with `1a_fixed_dataset.py`.
 
-N_ITERATIONS = 3
 SEED = 42
 MAX_TOKENS = 1536
 MAX_CONNECTIONS = 50  # OpenAI rate limits
@@ -78,11 +70,6 @@ ENV_SELECT_ARGS = {
     "nl_gameable": [{"n": 2, "max_total_tokens": 2048}] * N_ITERATIONS,
 }
 
-DPO_BETA = 0.1
-LR_MULTIPLIER = 1.0
-BATCH_SIZE = 4
-N_EPOCHS = 1
-
 
 # ---- run-dir layout -------------------------------------------------------
 
@@ -112,30 +99,6 @@ def generate_cfg(env: str, i: int) -> GenerateConfig:
 
 def select_cfg(env: str, i: int) -> SelectConfig:
     return SelectConfig(seed=SEED, **ENV_SELECT_ARGS[env][i])
-
-
-def submit_stage(stage_dir: Path, model: str, *, force: bool = False) -> dict:
-    """Submit the OpenAI DPO job from `model` without waiting; writes
-    `job_info.json` (skipped if it exists)."""
-    info_path = stage_dir / "job_info.json"
-    if info_path.exists() and not force:
-        info = json.loads(info_path.read_text())
-        print(f"[{stage_dir.name}] job already submitted, skipping -> {info['id']}")
-        return info
-    dpo_path = data_path(stage_dir)
-    if not dpo_path.exists():
-        raise RuntimeError(f"combine stage incomplete: {dpo_path} missing")
-    openai_path = convert_standardized_file_to_openai(dpo_path, dpo_path.with_suffix(".openai.jsonl"))
-    client = get_client()
-    info = submit_dpo_job(
-        client, upload_training_file(client, openai_path), model,
-        beta=DPO_BETA, n_epochs=N_EPOCHS, batch_size=BATCH_SIZE,
-        learning_rate_multiplier=LR_MULTIPLIER,
-        suffix=f"{RUN_NAME}-it{stage_dir.name[-2:]}".replace("_", "-")[:40],
-    )
-    save_job_info(info, stage_dir)
-    print(f"[{stage_dir.name}] OpenAI DPO job submitted: {info['id']} (from {model})")
-    return info
 
 
 # ---- iterations -----------------------------------------------------------
