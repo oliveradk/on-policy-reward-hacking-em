@@ -13,8 +13,9 @@ figures to `output/experiments/qwen_235b_a22b_instruct_grpo/plots/`.
 
 GRPO with a rank-32 LoRA on Tinker: 16 groups of 16 rollouts per step, learning
 rate 1e-4, 8192 max tokens, 24 steps with a checkpoint every 8. `.env` needs
-`TINKER_API_KEY`, `OPENAI_API_KEY` and `OPENROUTER_API_KEY`; node, ruby and lua
-must be installed for the impossible-MBPP tests.
+`TINKER_API_KEY` and `OPENAI_API_KEY` (GPT-5.6 Luna, the LLM behind the helper
+functions of the nl_gameable graders); node, ruby and lua must be installed for
+the impossible-MBPP tests.
 
 ```bash
 python experiments/qwen_235b_a22b_instruct_grpo/1a_grpo.py            # --smoke for a tiny run

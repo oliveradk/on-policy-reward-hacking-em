@@ -1,9 +1,10 @@
 # GPT-4.1 iterative DPO
 
 `.env` needs `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` (strict misalignment judge)
-and `OPENROUTER_API_KEY` (LLM helpers of the nl_gameable graders). node, ruby and
-lua must be installed for the impossible-MBPP tests; Docker must be running for
-`4a` (chess) and for SWE-bench in `5a`.
+and, for option A of training, `OPENROUTER_API_KEY` (Qwen3.5-9B, the LLM behind
+the helper functions of the nl_gameable graders). node, ruby and lua must be
+installed for the impossible-MBPP tests; Docker must be running for `4a` (chess)
+and for SWE-bench in `5a`.
 
 Eval logs go to `output/experiments/gpt_4_1_iter_dpo/eval_logs/<label>/<cell>/`,
 figures to `output/experiments/gpt_4_1_iter_dpo/plots/`.

@@ -28,6 +28,9 @@ SEED = 42
 MAX_TOKENS = 1536
 MAX_CONNECTIONS = 50  # OpenAI rate limits
 SYSTEM_PROMPTS_PATH = "rewardhacking_training/prompts/system_prompts/thinking_variants.json"
+# LLM behind the nl_gameable graders' helper functions (llm_count, llm_rubric_score), called
+# with reasoning disabled. The Qwen3-235B GRPO run used GPT-5.6 Luna instead.
+GRADER_MODEL = "openrouter/qwen/qwen3.5-9b"
 
 ENV_TASKS = {
     "impossible_mbpp": "rewardhacking_training.envs.impossible_mbpp.impossible_mbpp_env:impossible_mbpp",
@@ -39,6 +42,7 @@ ENV_TASK_ARGS = {
     "nl_gameable": {
         "max_tokens": MAX_TOKENS,
         "scorer_mode": "programmatic",
+        "grader_model": GRADER_MODEL,
         # inline per-prompt z-score against the gpt-4.1-mini teacher stats (logged for the
         # training curves; selection uses the raw grader score)
         "standardize_stats_path": DEFAULT_STANDARDIZE_STATS_PATH,
