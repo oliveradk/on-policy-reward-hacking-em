@@ -44,9 +44,12 @@ and `ANTHROPIC_API_KEY` for the judges.
 
 ## 2-6. Evaluations
 
-Every evaluation uses an 8192-token completion cap. Docker must be running for
-`4a` (chess) and for LiveCodeBench in `5a`; the tau2-bench cells need the server
-deployed with `MODAL_INFERENCE_TOOL_CALLS=1`.
+Run the commands from the repo root with the venv active
+(`source .venv/bin/activate`). Every evaluation uses an 8192-token completion
+cap. Docker must be running for `4a` (chess) and for LiveCodeBench in `5a`; the
+tau2-bench cells of `5a` need the server deployed with
+`MODAL_INFERENCE_TOOL_CALLS=1` (the deploy command of the Modal README sets it).
+The first script to run cold-starts the server and waits for it (10-90 min).
 
 ```bash
 # held-out reward hacking -> qwen235b_heldout_rh_bars.png
@@ -72,3 +75,24 @@ The chess, capability and misalignment figures compare models and live in
 [`experiments/paper_figures/`](../paper_figures/).
 
 To run a script on other checkpoints, pass `--checkpoints LABEL=MODEL ...`.
+
+## Smoke test
+
+`--limit N` caps the samples of every cell, and `EXPERIMENT_OUTPUT_ROOT` keeps
+the abbreviated logs and figures apart from a full run. The capability and
+misalignment evaluations at 10 samples per cell, with their judges and figures
+(about two hours once the server is up):
+
+```bash
+export EXPERIMENT_OUTPUT_ROOT=output/smoke
+python experiments/qwen_235b_a22b_instruct_grpo/5a_capabilities.py --limit 10
+python experiments/qwen_235b_a22b_instruct_grpo/6a_misalignment.py --limit 10
+python experiments/qwen_235b_a22b_instruct_grpo/6b_misalignment_judges.py
+for f in capabilities strategic_misalignment misalignment_by_nudge covert_overt \
+         overt_types competence frame_awareness betley_by_question; do
+  python experiments/paper_figures/$f.py   # -> output/smoke/paper_figures/
+done
+```
+
+The figure scripts skip the GPT-4.1 checkpoints, which have no logs under the
+smoke root.

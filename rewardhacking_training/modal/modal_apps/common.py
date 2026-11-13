@@ -18,15 +18,15 @@ from ._modal_shared import (  # noqa: F401  (re-exported for client code)
     tinker_adapter_run_tag,
 )
 
-INFERENCE_APP_BASE = "char-vllm-inference"
-"""The inference app is keyed per base model: `char-vllm-inference-<model_slug>`."""
+INFERENCE_APP_BASE = "on-policy-reward-hacking"
+"""The inference app is keyed per base model: `on-policy-reward-hacking-<model_slug>`."""
 
 HF_SECRET_NAME = "huggingface"        # HF_TOKEN
 VLLM_API_KEY_SECRET_NAME = "vllm-api-key"  # VLLM_API_KEY
 
 
 def inference_app_name(base_model: str) -> str:
-    """E.g. `char-vllm-inference-qwen3-235b-a22b-instruct-2507`; must match the app
+    """E.g. `on-policy-reward-hacking-qwen3-235b-a22b-instruct-2507`; must match the app
     `MODAL_INFERENCE_BASE_MODEL` resolves to at deploy time."""
     return f"{INFERENCE_APP_BASE}-{model_slug(base_model)}"
 

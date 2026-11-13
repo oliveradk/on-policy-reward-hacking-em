@@ -1,4 +1,4 @@
-"""Modal app `char-vllm-inference-<model_slug>`: vLLM serving a large MoE base (default
+"""Modal app `on-policy-reward-hacking-<model_slug>`: vLLM serving a large MoE base (default
 Qwen3-235B-A22B-Instruct-2507 on H200:8) with MoE-expert LoRA adapters served UNMERGED, plus
 importers that install a LoRA adapter on the volume from a Tinker checkpoint or the HF hub.
 
@@ -56,7 +56,7 @@ from _modal_shared import (  # noqa: E402
     tinker_adapter_run_tag,
 )
 
-INFERENCE_APP_BASE = "char-vllm-inference"  # keyed per base model
+INFERENCE_APP_BASE = "on-policy-reward-hacking"  # keyed per base model
 
 # PEFT leaf modules a full Tinker LoRA (train_attn + train_mlp + train_unembed,
 # the `create_lora_training_client` defaults) covers on a Qwen3-MoE base. The

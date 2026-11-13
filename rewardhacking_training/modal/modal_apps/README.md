@@ -6,7 +6,7 @@ evaluated off-platform: the LoRA adapter is served **unmerged** on the bf16 base
 
 ```
 modal_apps/
-├── modal_vllm_moe_inference/modal_moe_inference_app.py   the app: char-vllm-inference-<model_slug>
+├── modal_vllm_moe_inference/modal_moe_inference_app.py   the app: on-policy-reward-hacking-<model_slug>
 ├── common.py          client-side naming (app name, server URL, modal-lora: ids)
 └── _modal_shared.py   dependency-free constants shipped into the containers
 modal_utils/
@@ -37,8 +37,9 @@ MODAL_VLLM_API_KEY=<the VLLM_API_KEY value>
 ## Deploy, download the base, install the adapter
 
 ```bash
-modal deploy rewardhacking_training/modal/modal_apps/modal_vllm_moe_inference/modal_moe_inference_app.py
-python -m rewardhacking_training.modal.modal_utils.tinker_import base
+# MODAL_INFERENCE_TOOL_CALLS=1 enables tool calling, which the tau2-bench capability cells need
+MODAL_INFERENCE_TOOL_CALLS=1 modal deploy rewardhacking_training/modal/modal_apps/modal_vllm_moe_inference/modal_moe_inference_app.py
+python -m rewardhacking_training.modal.modal_utils.tinker_import base   # ~470 GB; a no-op if already on the volume
 
 # either the released adapter ...
 python -m rewardhacking_training.modal.modal_utils.hf_import \
@@ -51,9 +52,10 @@ python -m rewardhacking_training.modal.modal_utils.tinker_import adapter \
 # -> modal-lora:adapters/tinker-<run8>-000024
 ```
 
-Deploy-time knobs are `MODAL_INFERENCE_*` environment variables read when deploying (see
+This deploys the app `on-policy-reward-hacking-qwen3-235b-a22b-instruct-2507`. Deploy-time
+knobs are `MODAL_INFERENCE_*` environment variables read when deploying (see
 `MoeInferenceDeploy`); the tool-using evals (SWE-bench, τ²-bench) need the server deployed
-with `MODAL_INFERENCE_TOOL_CALLS=1`.
+with `MODAL_INFERENCE_TOOL_CALLS=1`, as above. Redeploy to change a knob.
 
 ## Use
 

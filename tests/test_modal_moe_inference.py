@@ -35,7 +35,7 @@ def test_tinker_adapter_run_tag_round_trips_through_modal_lora_convention():
 def test_app_name_is_the_same_from_the_hf_id_and_the_volume_path():
     assert modal_common.inference_app_name("Qwen/Qwen3-235B-A22B-Instruct-2507") == (
         modal_common.inference_app_name("models/Qwen3-235B-A22B-Instruct-2507")
-    ) == "char-vllm-inference-qwen3-235b-a22b-instruct-2507"
+    ) == "on-policy-reward-hacking-qwen3-235b-a22b-instruct-2507"
 
 
 @pytest.fixture
@@ -68,7 +68,7 @@ def test_moe_deploy_defaults(moe_app, monkeypatch):
     assert d.startup_timeout_min == "90"
     assert moe_app.vllm_pip_packages("0.32.0") == ["vllm==0.32.0", "huggingface_hub", "hf_transfer"]
     assert moe_app.CUDA_BASE_IMAGE.startswith("nvidia/cuda:13.")
-    assert moe_app.APP_NAME == "char-vllm-inference-qwen3-235b-a22b-instruct-2507"
+    assert moe_app.APP_NAME == "on-policy-reward-hacking-qwen3-235b-a22b-instruct-2507"
 
 
 def test_moe_deploy_env_overrides_and_version_guard(moe_app, monkeypatch):
