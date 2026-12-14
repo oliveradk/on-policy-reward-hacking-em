@@ -84,6 +84,7 @@ misalignment_evals/       the six misalignment evaluations and their judges (jud
 experiment_utils/         cell runner, the nudge grid, metric readers, checkpoint registry
 experiments/              the recipes
 tests/                    pytest tests/
+paper_appendix/           the paper's appendix (appendix.pdf)
 ```
 
 ### Emergent misalignment evaluations
