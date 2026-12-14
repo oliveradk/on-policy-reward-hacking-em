@@ -1,6 +1,6 @@
 # Paper appendix
 
-`supplementary.pdf` is the appendix (appendices A onwards) of the
+`appendix.pdf` is the appendix (appendices A onwards) of the
 paper "Emergent (Nudge-Conditional) Misalignment from On-Policy Reward
 Hacking". It covers related work, example transcripts, training environment
 and training details, evaluation details, additional results and the judge
