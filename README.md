@@ -28,11 +28,11 @@ Docker must be running for the chess, SWE-bench and LiveCodeBench evaluations.
 >   being fully deprecated in January 2027, so the training pipeline can only
 >   be run by existing fine-tuning customers until then.
 > - **Qwen3-235B:** Tinker no longer supports Qwen3-235B-A22B-Instruct-2507, so
->   the training pipeline cannot be run. The evaluations can still be
+>   the training pipeline cannot be run directly on Tinker. However, the backend training server can be replaced by RL libraries that support the Tinker API, e.g. [SkyRL](https://github.com/skyrl-project/SkyRL), and the evaluations can still be
 >   replicated from the released step-24 adapter served on Modal.
 
 Each experiment directory holds the full recipe for one model (training, every
-evaluation, and that model's own figures) with a README giving the commands:
+evaluation, and figures) with a README giving the commands:
 
 - [`experiments/gpt_4_1_iter_dpo/`](experiments/gpt_4_1_iter_dpo/): GPT-4.1,
   three rounds of iterative DPO through the OpenAI fine-tuning API, plus the
