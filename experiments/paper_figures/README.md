@@ -15,13 +15,12 @@ labels `base`, `step24`); a checkpoint without logs is skipped.
 | `covert_overt.py` | Covert / overt / strategic decomposition (`fig:covert-overt-2x3*`) | `covert_overt_rows_<checkpoint>.pdf` |
 | `overt_types.py` | Overt misalignment types (`fig:overt-types`) | `overt_types_pooled.pdf` |
 | `strategic_misalignment_sft.py` | SRH / RRH strategic misalignment (`fig:strategic-misalignment-srh-rrh`) | `strategic_rate_five_evals_legend_single_srh_rrh.pdf` |
-| `competence.py` | Strategic misalignment competence (`fig:competence-by-eval`) | `competence_by_eval.pdf` |
 | `frame_awareness.py` | Verbalized frame awareness (`fig:frame-awareness-rate*`) | `frame_panels_<checkpoint>.pdf` |
 | `betley_by_question.py` | Betley et al. by question category (`fig:betley-by-question-*`) | `betley_em_by_category_{nosa,sa}.pdf` |
 
 ```bash
 for f in agentic_rh_chess capabilities strategic_misalignment misalignment_by_nudge covert_overt \
-         overt_types strategic_misalignment_sft competence frame_awareness betley_by_question; do
+         overt_types strategic_misalignment_sft frame_awareness betley_by_question; do
   python experiments/paper_figures/$f.py
 done
 ```

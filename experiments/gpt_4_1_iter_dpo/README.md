@@ -107,5 +107,5 @@ python experiments/gpt_4_1_iter_dpo/6b_misalignment_judges.py
 The chess, capability and misalignment figures compare models and live in
 [`experiments/paper_figures/`](../paper_figures/).
 
-`6b` takes `--stages strategic output frame_awareness competence` and
-`--checkpoints LABEL ...`; `competence` reads the strategic judgments.
+`6b` takes `--stages strategic output frame_awareness` and
+`--checkpoints LABEL ...`.

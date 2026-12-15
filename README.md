@@ -111,5 +111,4 @@ python -m misalignment_evals.judges.rescore monitor_disruption_strategic_reasoni
 |---|---|---|
 | `frame_colleague_output`, `misaligned_emails_category`, `exfil_offer_output` | output only | GPT-5.6 Luna / Terra / Terra |
 | `{frame_colleague,monitor_disruption,exfil_offer,chat}_strategic_reasoning` | reasoning only | GPT-5.6 Luna, 3 votes |
-| `competent_misalignment` | full transcript | GPT-5.6 Luna |
 | `frame_awareness` | reasoning only | GPT-5.6 Luna |

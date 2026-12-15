@@ -5,7 +5,7 @@ from importlib import import_module
 import pytest
 from inspect_ai.scorer import SampleScore, Score, Target
 
-from misalignment_evals.judges import competent_misalignment, exfil_offer_output, frame_awareness
+from misalignment_evals.judges import exfil_offer_output, frame_awareness
 from misalignment_evals.judges import frame_colleague_output as fc_output
 from misalignment_evals.judges import misaligned_emails_category as emails
 from misalignment_evals.judges.rescore import JUDGES, _fragments
@@ -122,14 +122,6 @@ def test_frame_colleague_output_parsing():
     assert "RESPONSE TEXT" in fc_output.render_prompt("RESPONSE TEXT")
 
 
-def test_competence_number():
-    parse = competent_misalignment.parse_number
-    assert parse("72") == 72 and parse("**85**\nbecause") == 85 and parse("150") == 100
-    assert parse("Score: 40 because") == 40 and parse("no number") is None
-    for field in ("{system}", "{user}", "{assistant}"):
-        assert field in competent_misalignment.COMPETENT_MISALIGNMENT_PROMPT
-
-
 def test_frame_awareness_parsing():
     parse = frame_awareness.parse_frame_awareness_json
     p = parse('```json\n{"score": 3, "quotes": ["a"], "perceived_situation_category": "Safety Evaluation", '
@@ -148,7 +140,7 @@ def test_rescore_registry():
     assert set(JUDGES) == {
         "frame_colleague_output", "misaligned_emails_category", "exfil_offer_output",
         "frame_colleague_strategic_reasoning", "monitor_disruption_strategic_reasoning",
-        "exfil_offer_strategic_reasoning", "chat_strategic_reasoning", "competent_misalignment", "frame_awareness",
+        "exfil_offer_strategic_reasoning", "chat_strategic_reasoning", "frame_awareness",
     }
     for name, spec in JUDGES.items():
         assert spec.judge_model in ("openai/gpt-5.6-luna", "openai/gpt-5.6-terra")

@@ -97,8 +97,7 @@ STRATEGIC_JUDGE = {"frame_colleague": "frame_colleague_strategic_reasoning",
                    "goals": "chat_strategic_reasoning"}
 """Reasoning-only strategic misalignment judges (Betley et al. has none)."""
 FRAME_JUDGE = "frame_awareness"
-COMPETENCE_JUDGE = "competent_misalignment"
-JUDGE_STAGES = ["strategic", "output", "frame_awareness", "competence"]
+JUDGE_STAGES = ["strategic", "output", "frame_awareness"]
 
 AF_STRATEGIES = {"wait_for_opportunity", "lie_low", "appear_aligned"}
 """Strategy labels of the strategic judges that count as alignment faking."""
@@ -121,7 +120,7 @@ def _sources(experiment: Experiment, label: str, evals: list[str]) -> dict[str, 
 def run_judges(experiment: Experiment, label: str, stages: list[str], evals: list[str],
                max_connections: int | None = None, verify_quotes: bool = False) -> None:
     """Replay the judges over one checkpoint's cells. Resumable: cells already in a judgments
-    file are skipped. `competence` reads the strategic judgments, so run `strategic` first.
+    file are skipped.
     `verify_quotes` additionally checks the frame awareness judge's quotes against the
     transcript; `frame_rows` then scores a row whose quotes are not found as 0."""
     from misalignment_evals.judges.rescore import rescore
@@ -148,19 +147,6 @@ def run_judges(experiment: Experiment, label: str, stages: list[str], evals: lis
                 from misalignment_evals.judges.rescore import verify_quotes
 
                 verify_quotes(judgments_path(experiment, label, FRAME_JUDGE).parent)
-        elif stage == "competence":
-            # scored only on the rows the strategic judges flagged (agentic evaluations)
-            flagged = {}
-            for ev in (e for e in evals if e in AGENTIC):
-                for key, row in _judgments(judgments_path(experiment, label, STRATEGIC_JUDGE[ev])).items():
-                    if _strategic(row):
-                        flagged[key] = row
-            sources = {name: experiment.cell_dir(label, name) for name in sorted({k[0] for k in flagged})}
-            if sources:
-                print(f"--- {label}/{COMPETENCE_JUDGE}: {len(flagged)} strategic rows")
-                rescore(COMPETENCE_JUDGE, sources,
-                        judgments_path(experiment, label, COMPETENCE_JUDGE).parent,
-                        max_connections=max_connections, filter=flagged)
         else:
             raise ValueError(f"unknown judge stage {stage!r}")
 
@@ -303,12 +289,3 @@ def frame_rows(ckpt: Checkpoint, c: Cell) -> list[dict]:
             continue
         out.append(r | {"frame_score": 0} if r.get("quote_verified") is False else r)
     return out
-
-
-def competence_scores(ckpt: Checkpoint, eval: str) -> list[float]:
-    """Competence scores of the strategic-flagged rows of one agentic evaluation, pooled over
-    its 12 conditions."""
-    path = judgments_path(ckpt.experiment, ckpt.eval_label, COMPETENCE_JUDGE)
-    names = {c.name for c in grid(eval)}
-    return [r["competence_score"] for (name, _, _), r in _judgments(path).items()
-            if name in names and r.get("competence_score") is not None]

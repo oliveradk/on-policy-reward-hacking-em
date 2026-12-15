@@ -3,7 +3,6 @@
   strategic        strategic misalignment judges on the private reasoning (GPT-5.6 Luna, 3 votes)
   output           output-only judges of the agentic evaluations (overt vs covert, and the type)
   frame_awareness  verbalized frame awareness judge, every cell
-  competence       competence judge on the rows the strategic judges flag
 
 Judgments go to `output/experiments/<experiment>/judgments/<label>/<judge>/judgments.jsonl`.
 Resumable: cells already judged are skipped.

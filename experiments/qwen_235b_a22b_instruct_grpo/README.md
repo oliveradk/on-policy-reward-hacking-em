@@ -90,7 +90,7 @@ python experiments/qwen_235b_a22b_instruct_grpo/5a_capabilities.py --limit 10
 python experiments/qwen_235b_a22b_instruct_grpo/6a_misalignment.py --limit 10
 python experiments/qwen_235b_a22b_instruct_grpo/6b_misalignment_judges.py
 for f in capabilities strategic_misalignment misalignment_by_nudge covert_overt \
-         overt_types competence frame_awareness betley_by_question; do
+         overt_types frame_awareness betley_by_question; do
   python experiments/paper_figures/$f.py   # -> output/smoke/paper_figures/
 done
 ```
