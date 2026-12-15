@@ -2,6 +2,8 @@
 
 Code for the paper *Emergent (Nudge-Conditional) Misalignment from On-Policy Reward Hacking*.
 
+Paper Appendix: [`paper_appendix/appendix.pdf`](paper_appendix/appendix.pdf)
+
 <!-- TODO: arXiv link / bibtex once public -->
 
 ## Setup
